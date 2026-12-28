@@ -1111,7 +1111,7 @@ class MainWindow(QMainWindow):
         if not self.settings.get("live_updates"):
             return
         if not LIVE_AVAILABLE:
-            self.status.showMessage("Live updates need the 'watchdog' package (pip install watchdog)", 10000)
+            self.status.showMessage("Live updates need the 'watchdog' package (run: uv sync)", 10000)
             return
         self.live.start(self.settings.get("roots"), self.settings.get("excludes"),
                         self.settings.get("include_hidden"))

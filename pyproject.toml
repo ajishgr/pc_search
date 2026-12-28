@@ -1,0 +1,26 @@
+[project]
+name = "pc-search"
+version = "1.0"
+description = "Find files and folders on your Windows PC by name, path, date, size, tags, notes or contents."
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/*"]
+readme = "README.md"
+authors = [
+    { name = "ajishgr", email = "ajishgr23@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "pyside6-essentials>=6.6",
+    "watchdog>=4.0",
+]
+
+[project.scripts]
+pc-search = "pcsearch.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pcsearch"
+module-root = ""

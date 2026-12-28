@@ -4,12 +4,12 @@ PCSearch finds anything on your Windows PC in seconds. Search files and folders 
 
 ## Run
 
-Tested with Python 3.13.17.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.15 or newer (tested with 3.15.3; uv downloads it if needed).
 
 ```
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe run.py          # add --minimized to start in the tray
-.venv\Scripts\python.exe -m unittest discover -s tests
+uv sync                                       # create .venv and install dependencies
+uv run pc-search                              # add --minimized to start in the tray
+uv run python -m unittest discover -s tests
 ```
 
 The index lives in `%LOCALAPPDATA%\PCSearch\index.db`. The first launch scans the configured drives in the background; partial results are searchable while it runs.
